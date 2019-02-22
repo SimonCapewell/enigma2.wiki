@@ -1,0 +1,77 @@
+# Building
+
+## Operating System
+Use Ubuntu 16.04.5 LTS (Ubuntu 18 brings with it a load of compile issues) and ensure it's updated
+```
+sudo apt-get update
+```
+This could cause a checksum error. If so, run 
+```
+sudo rm -rf /var/lib/apt/lists/*
+sudo apt-get update
+```
+Configure Ubuntu to use Bash as default shell instead of Dash.
+```
+sudo dpkg-reconfigure dash (and answer NO).
+```
+
+## Install dependencies
+Perl module and Java (java for vu xbmc).
+```
+sudo apt-get upgrade
+sudo apt-get install apt-file
+sudo apt-file update
+sudo apt-get install libproc-processtable-perl
+sudo apt-get install default-jre
+sudo apt-get install default-jdk
+
+sudo apt-get install -y autoconf automake bison bzip2 chrpath cvs diffstat flex g++ gawk gcc genromfs gettext git-core gparted guile-1.8-libs gzip help2man libc6-dev libc6-i386 libglib2.0-dev libtool libxml2-utils make ncurses-bin ncurses-dev patch perl pkg-config python-setuptools quilt subversion tar texi2html texinfo wget xsltproc zip zlib1g-dev
+```
+
+## Set up the build environment.
+
+OpenVix is currently built against the oe-alliance **4.2** branch
+```
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.2 4.2
+cd 4.2
+make init
+```
+This takes around 5-10 minutes
+
+## Configure for your hardware
+You can adjust the number of threads used to build, the current default is 4 threads per CPU core, which seems to be good.
+Open the site.conf file in **Nano** Editor, or via ftp.
+`nano site.conf`
+Change the number of threads `BB_NUMBER_THREADS` to a value to suit your hardware, then save and exit (Ctrl+X).
+
+## Build an image.
+
+Update and then build image.
+
+```
+make update
+MACHINE=vusolo2 DISTRO=openvix DISTRO_TYPE=developer make image
+```
+This takes in the region of 4 hours on a Core-i5 with 4 cores and will use around 20GB of disk.
+
+## Quicker build for Enigma2 binary
+If just building the c++ enigma2 binary, you can speed things up by skipping the rest of the distribution:
+
+### Setup
+```
+cd builds/openvix/developer/vusolo4k
+MACHINE=vusolo4k
+MACHINEBUILD=vusolo4k
+. env.source
+bitbake -f -c clean enigma2
+bitbake -f -c unpack enigma2
+```
+
+### Build
+Any new source code should be copied into the cloned git repository. Example location: *builds/developer/vusolo4k/tmp/work/vusolo4k-oe-linux-gnueabi/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
+
+```
+bitbake -c package enigma2
+```
+
+Once built, the enigma2 binary can be found in, for example, *builds/developer/vusolo4k/tmp/work/vusolo4k-oe-linux-gnueabi/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/enigma2*
