@@ -58,6 +58,7 @@ This takes in the region of 4 hours on a Core-i5 with 4 cores and will use aroun
 If just building the c++ enigma2 binary, you can speed things up by skipping the rest of the distribution. The build then takes somewhere between 10 and 30 minutes:
 
 ### Setup
+Fetch the source from the git repo
 ```
 cd builds/openvix/developer/et8500
 MACHINE=et8500
@@ -68,7 +69,7 @@ bitbake -f -c unpack enigma2
 ```
 
 ### Build
-Any new source code should be copied into the cloned git repository. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
+Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
 
 ```
 bitbake -c package enigma2
