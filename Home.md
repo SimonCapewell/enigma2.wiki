@@ -50,7 +50,7 @@ Update and then build image.
 
 ```
 make update
-MACHINE=vusolo2 DISTRO=openvix DISTRO_TYPE=developer make image
+MACHINE=et8500 DISTRO=openvix DISTRO_TYPE=developer make image
 ```
 This takes in the region of 4 hours on a Core-i5 with 4 cores and will use around 20GB of disk.
 
@@ -59,19 +59,19 @@ If just building the c++ enigma2 binary, you can speed things up by skipping the
 
 ### Setup
 ```
-cd builds/openvix/developer/vusolo4k
-MACHINE=vusolo4k
-MACHINEBUILD=vusolo4k
+cd builds/openvix/developer/et8500
+MACHINE=et8500
+MACHINEBUILD=et8500
 . env.source
 bitbake -f -c clean enigma2
 bitbake -f -c unpack enigma2
 ```
 
 ### Build
-Any new source code should be copied into the cloned git repository. Example location: *builds/developer/vusolo4k/tmp/work/vusolo4k-oe-linux-gnueabi/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
+Any new source code should be copied into the cloned git repository. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
 
 ```
 bitbake -c package enigma2
 ```
 
-Once built, the enigma2 binary can be found in, for example, *builds/developer/vusolo4k/tmp/work/vusolo4k-oe-linux-gnueabi/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/enigma2*
+Once built, the enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/enigma2*
