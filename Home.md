@@ -70,10 +70,13 @@ bitbake -f -c unpack enigma2
 
 ### Build
 Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
-
 ```
 bitbake -f -c compile enigma2
+```
+This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git/main*
+
+If you want a non debug version, you'll need to run the `package` command
+```
 bitbake -c package enigma2
 ```
-
-Once built, the enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/enigma2*
+Once built, this smaller enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/*
