@@ -72,6 +72,7 @@ bitbake -f -c unpack enigma2
 Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
 
 ```
+bitbake -f -c compile enigma2
 bitbake -c package enigma2
 ```
 
