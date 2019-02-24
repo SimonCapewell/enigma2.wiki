@@ -75,7 +75,9 @@ bitbake -f -c compile enigma2
 ```
 This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git/main*
 
-If you want a non debug version, you'll need to run the `package` command
+You can copy this to your hard disk rather than flash if running short on space and run it from there, e.g. `/hdd/bin/enigma2`
+
+If you want a non debug version, you'll need to also run the `package` command after `compile`
 ```
 bitbake -c package enigma2
 ```
