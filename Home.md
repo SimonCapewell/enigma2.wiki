@@ -30,10 +30,10 @@ sudo apt-get install -y autoconf automake bison bzip2 chrpath cvs diffstat flex 
 
 ## Set up the build environment.
 
-OpenVix is currently built against the oe-alliance **4.2** branch
+OpenVix is currently built against the oe-alliance **4.3** branch
 ```
-git clone https://github.com/oe-alliance/build-enviroment.git -b 4.2 4.2
-cd 4.2
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 4.3
+cd 4.3
 make init
 ```
 This takes around 5-10 minutes
@@ -69,11 +69,11 @@ bitbake -f -c unpack enigma2
 ```
 
 ### Build
-Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git*
+Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git*
 ```
 bitbake -f -c compile enigma2
 ```
-This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/git/main*
+This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git/main*
 
 You can copy this to your hard disk rather than flash if running short on space and run it from there, e.g. `/hdd/bin/enigma2`
 
@@ -81,4 +81,4 @@ If you want a non debug version, you'll need to also run the `package` command a
 ```
 bitbake -c package enigma2
 ```
-Once built, this smaller enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.2+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/*
+Once built, this smaller enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/*
