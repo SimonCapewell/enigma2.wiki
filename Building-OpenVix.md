@@ -1,5 +1,3 @@
-# Building
-
 ## Operating System
 Use Ubuntu 16.04.5 LTS (Ubuntu 18 brings with it a load of compile issues) and ensure it's updated
 ```
