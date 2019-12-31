@@ -50,7 +50,7 @@ Update and then build image.
 make update
 MACHINE=et8500 DISTRO=openvix DISTRO_TYPE=developer make image
 ```
-This takes in the region of 4 hours on a Core-i5 with 4 cores and will use around 20GB of disk.
+`make image` takes in the region of 4 hours on a Core-i5 with 4 cores and will use around 20GB of disk.
 
 ## Quicker build for Enigma2 binary
 If just building the c++ enigma2 binary, you can speed things up by skipping the rest of the distribution. The build then takes somewhere between 10 and 30 minutes for an initial build, and between 1 and 2 minutes if a few files have been changed:
