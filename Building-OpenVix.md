@@ -42,6 +42,12 @@ Open the site.conf file in **Nano** Editor, or via ftp.
 `nano site.conf`
 Change the number of threads `BB_NUMBER_THREADS` to a value to suit your hardware, then save and exit (Ctrl+X).
 
+## Point at your git repository
+Add the location of your git repository to `site.conf`:
+```
+ENIGMA2_URI = "git://github.com/SimonCapewell/enigma2.git;protocol=git;branch=Dev"
+```
+
 ## Build an image.
 
 Update and then build image.
