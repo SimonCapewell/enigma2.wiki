@@ -30,8 +30,8 @@ sudo apt-get install -y autoconf automake bison bzip2 chrpath cvs diffstat flex 
 
 OpenVix is currently built against the oe-alliance **4.3** branch
 ```
-git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 4.3
-cd 4.3
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 openvix
+cd openvix
 make init
 ```
 This takes around 5-10 minutes
