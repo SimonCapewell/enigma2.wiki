@@ -32,7 +32,7 @@ OpenVix is currently built against the oe-alliance **4.3** branch
 ```
 mkdir ~/openvix
 cd ~/openvix
-git clone https://github.com/oe-alliance/build-environment.git -b 4.3
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 build-environment
 cd build-environment
 make init
 ```
