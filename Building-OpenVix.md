@@ -14,16 +14,8 @@ sudo dpkg-reconfigure dash (and answer NO).
 ```
 
 ## Install dependencies
-Perl module and Java (java for vu xbmc).
 ```
-sudo apt-get upgrade
-sudo apt-get install apt-file
-sudo apt-file update
-sudo apt-get install libproc-processtable-perl
-sudo apt-get install default-jre
-sudo apt-get install default-jdk
-
-sudo apt-get install -y autoconf automake bison bzip2 chrpath cvs diffstat flex g++ gawk gcc genromfs gettext git-core gparted guile-1.8-libs gzip help2man libc6-dev libc6-i386 libglib2.0-dev libtool libxml2-utils make ncurses-bin ncurses-dev patch perl pkg-config python-setuptools quilt subversion tar texi2html texinfo wget xsltproc zip zlib1g-dev
+sudo apt-get install -y psmisc autoconf automake bison bzip2 curl cvs diffstat flex g++ gawk gcc gettext git gzip help2man ncurses-bin libncurses5-dev libc6-dev libtool make texinfo patch perl pkg-config subversion tar texi2html wget zlib1g-dev chrpath libxml2-utils xsltproc libglib2.0-dev python-setuptools zip info coreutils diffstat chrpath libproc-processtable-perl libperl4-corelibs-perl sshpass default-jre default-jre-headless java-common libserf-dev qemu quilt libssl-dev
 ```
 
 ## Set up the build environment.
@@ -34,7 +26,7 @@ mkdir ~/openvix
 cd ~/openvix
 git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 build-environment
 cd build-environment
-make init
+make update
 ```
 This takes around 5-10 minutes
 
@@ -55,13 +47,12 @@ ENIGMA2_URI = "git://github.com/SimonCapewell/enigma2.git;protocol=git;branch=De
 Update and then build image.
 
 ```
-make update
 MACHINE=et8500 DISTRO=openvix DISTRO_TYPE=developer make image
 ```
-`make image` takes in the region of 4 hours on a Core-i5 with 4 cores and will use around 20GB of disk.
+`make image` takes 4-8 hours on a Core-i5 with 4 cores and will use around 30GB of disk.
 
 ## Quicker build for Enigma2 binary
-If just building the c++ enigma2 binary, you can speed things up by skipping the rest of the distribution. The build then takes somewhere between 10 and 30 minutes for an initial build, and between 1 and 2 minutes if a few files have been changed:
+If just building the c++ enigma2 binary, you can speed things up by only building its dependencies rather than the whole distribution. The build then takes somewhere between 10 and 30 minutes for an initial build, and between 1 and 2 minutes if a few files have been changed:
 
 ### Setup
 Fetch the source from the git repo
@@ -70,14 +61,14 @@ cd builds/openvix/developer/et8500
 MACHINE=et8500
 MACHINEBUILD=et8500
 . env.source
-bitbake -f -c clean enigma2
-bitbake -f -c unpack enigma2
+bitbake -c clean enigma2
+bitbake -c unpack enigma2
 ```
 
 ### Build
 Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git*
 ```
-bitbake -f -c compile enigma2
+bitbake -c compile enigma2
 ```
 This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git/main*
 
@@ -88,3 +79,9 @@ If you want a non debug version, you'll need to also run the `package` command a
 bitbake -c package enigma2
 ```
 Once built, this smaller enigma2 binary can be found in, for example, *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/package/usr/bin/*
+
+### Even quicker build
+To speed things up further, you can tell bitbake to run the enigma2 recipe directly and avoid the dependency resolution step. This will only work if the previous normal build step has been completed. 
+```
+bitbake -b ../../../../meta-oe-alliance/meta-oe/recipes-oe-alliance/enigma2/enigma2.bb -c compile enigma2
+```
