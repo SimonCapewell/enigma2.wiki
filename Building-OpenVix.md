@@ -56,8 +56,6 @@ If just building the c++ enigma2 binary, you can speed things up by only buildin
 Fetch the source from the git repo
 ```
 cd builds/openvix/developer/et8500
-MACHINE=et8500
-MACHINEBUILD=et8500
 . env.source
 bitbake -c clean enigma2
 bitbake -c unpack enigma2
