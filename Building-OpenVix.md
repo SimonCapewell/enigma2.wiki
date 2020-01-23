@@ -1,16 +1,14 @@
 ## Operating System
-Use Ubuntu 16.04.5 LTS (Ubuntu 18 brings with it a load of compile issues) and ensure it's updated
+Use Ubuntu 16.04.5 LTS and ensure it's updated
 ```
 sudo apt-get update
 ```
-This could cause a checksum error. If so, run 
+Zorin 15.1 is also suitable.
+
+## Modify max_user_watches
 ```
-sudo rm -rf /var/lib/apt/lists/*
-sudo apt-get update
-```
-Configure Ubuntu to use Bash as default shell instead of Dash.
-```
-sudo dpkg-reconfigure dash (and answer NO).
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf
+sysctl -n -w fs.inotify.max_user_watches=524288
 ```
 
 ## Install dependencies
@@ -32,7 +30,7 @@ This takes around 5-10 minutes
 
 ## Configure for your hardware
 You can adjust the number of threads used to build, the current default is 4 threads per CPU core, which seems to be good.
-Open the site.conf file in **Nano** Editor, or via ftp.
+Open the _site.conf_ file in **Nano** Editor.
 `nano site.conf`
 Change the number of threads `BB_NUMBER_THREADS` to a value to suit your hardware, then save and exit (Ctrl+X).
 
@@ -67,10 +65,13 @@ bitbake -c unpack enigma2
 
 ### Build
 Now that the source is in place, any changes can be copied over the top if needed. Example location: *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git*
+
 ```
 bitbake -c compile enigma2
 ```
 This will build an `enigma2` binary to *builds/developer/et8500/tmp/work/et8500-oe-linux/enigma2/enigma2-5.3+gitAUTOINC+f3fe89ab92-r0/git/main*
+
+The binary contains various debug symbols so is around 35MB
 
 You can copy this to your hard disk rather than flash if running short on space and run it from there, e.g. `/hdd/bin/enigma2`
 
