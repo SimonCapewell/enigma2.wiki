@@ -1,9 +1,27 @@
 ## Operating System
-Use Ubuntu 16.04.5 LTS and ensure it's updated
+### Linux
+- Ubuntu 16.04 LTS
+- Ubuntu 18.04 LTS
+- Ubuntu 20.04 LTS
+- Zorin 15.1
+
+### WSL 2 on Windows
+If using WSL 2 you the following distros work
+- Ubuntu 18.04 LTS
+- Ubuntu 20.04 LTS
+
+If your Windows `PATH` environment variable has any paths with spaces in them, you will need to add
+```
+[interop]
+appendWindowsPath=false
+```
+to `/etc/wsl.conf`
+
+## Update
+Ensure your OS is up to date
 ```
 sudo apt-get update
 ```
-Zorin 15.1 is also suitable.
 
 ## Modify max_user_watches
 ```
