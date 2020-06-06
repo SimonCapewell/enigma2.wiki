@@ -16,7 +16,7 @@ If your Windows `PATH` environment variable has any paths with spaces in them, y
 appendWindowsPath=false
 ```
 to `/etc/wsl.conf`
-and then from the Windows terminal
+and then restart WSL from the Windows terminal
 ```
 wsl --shutdown
 ```
