@@ -6,7 +6,7 @@
 - Zorin 15.1
 
 ### Windows
-If using WSL 2 you can use the following distros work
+Bitbake will only run in a WSL 2 instance. The following distros work
 - Ubuntu 18.04 LTS
 - Ubuntu 20.04 LTS
 
