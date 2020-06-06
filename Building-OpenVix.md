@@ -5,8 +5,8 @@
 - Ubuntu 20.04 LTS
 - Zorin 15.1
 
-### WSL 2 on Windows
-If using WSL 2 you the following distros work
+### Windows
+If using WSL 2 you can use the following distros work
 - Ubuntu 18.04 LTS
 - Ubuntu 20.04 LTS
 
