@@ -8,7 +8,7 @@ Zorin 15.1 is also suitable.
 ## Modify max_user_watches
 ```
 echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf
-sysctl -n -w fs.inotify.max_user_watches=524288
+sudo sysctl -n -w fs.inotify.max_user_watches=524288
 ```
 
 ## Install dependencies
