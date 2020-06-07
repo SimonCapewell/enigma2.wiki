@@ -2,13 +2,11 @@
 ### Linux
 - Ubuntu 16.04 LTS
 - Ubuntu 18.04 LTS
-- Ubuntu 20.04 LTS
 - Zorin 15.1
 
 ### Windows
 Bitbake will only run in a WSL 2 instance. The following distros work
 - Ubuntu 18.04 LTS
-- Ubuntu 20.04 LTS
 
 If your Windows `PATH` environment variable has any paths with spaces in them, you will need to add
 ```
