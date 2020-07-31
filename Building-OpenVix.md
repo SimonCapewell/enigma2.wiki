@@ -1,11 +1,14 @@
 ## Operating System
+
+Builds are much quicker when running on real hardware. VMs are slow due to the large number of small file operations involved.
+
 ### Linux
 - Ubuntu 16.04 LTS
 - Ubuntu 18.04 LTS
 - Zorin 15.1
 
 ### Windows
-Bitbake will only run in a WSL 2 instance. The following distros work
+Bitbake will only run in a WSL 2 instance. Build speed is similar to running a Linux in a VM. The following distros work
 - Ubuntu 18.04 LTS
 
 If your Windows `PATH` environment variable has any paths with spaces in them, you will need to add
@@ -38,17 +41,19 @@ sudo apt-get install -y psmisc autoconf automake bison bzip2 curl cvs diffstat f
 
 ## Set up the build environment.
 
-OpenVix is currently built against the oe-alliance **4.3** branch
+OpenVix is currently built against the oe-alliance **4.4** branch
 ```
 mkdir ~/openvix
 cd ~/openvix
-git clone https://github.com/oe-alliance/build-enviroment.git -b 4.3 build-environment
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.4 build-environment
 cd build-environment
 make update
 ```
 This takes around 5-10 minutes
 
 ## Configure for your hardware
+Note that _site.conf_ isn't created until your first build.
+
 You can adjust the number of threads used to build, the current default is 4 threads per CPU core, which seems to be good.
 Open the _site.conf_ file in **Nano** Editor.
 `nano site.conf`
