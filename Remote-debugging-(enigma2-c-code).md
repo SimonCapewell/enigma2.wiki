@@ -5,7 +5,7 @@
   - To attach to Enigma2 if already running
     ``gdbserver localhost:9999 --attach `pidof enigma2` ``
   - To launch a new Enigma2 instance
-    `gdbserver localhost:9999 /ustr/bin/enigma2`
+    `gdbserver localhost:9999 /usr/bin/enigma2`
 
 ### On a Windows dev machine
 - Install gdb-multiarch. A ready compiled version can be found [here](http://static.grumpycoder.net/pixel/gdb-multiarch-windows/gdb-multiarch-9.2.zip)
