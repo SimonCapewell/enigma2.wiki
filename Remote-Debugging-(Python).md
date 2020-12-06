@@ -22,7 +22,7 @@ If you want to debug startup, call `debugpy.wait_for_client()` to wait for the d
 Run `enigma2`
 
 ### On a dev machine
-- In Visual Studio Code, create a _launch.json_
+- In Visual Studio Code, create a _launch.json_. It has to have multiple `pathMappings` due to the daft location of the source for items in _/usr/lib/enigma2/python_. If you need to debug plugins, create additional mappings at the top of the `pathMappings`
 ```
 {
 	"version": "0.2.0",
@@ -33,8 +33,20 @@ Run `enigma2`
 			"request": "attach",
 			"pathMappings": [
 				{
-					"localRoot": "${workspaceRoot}\\lib\\python",
-					"remoteRoot": "/usr/lib/enigma2/python",
+					"localRoot": "${workspaceRoot}\\lib\\python\\Components",
+					"remoteRoot": "/usr/lib/enigma2/python/Components"
+				},
+				{
+					"localRoot": "${workspaceRoot}\\lib\\python\\Screens",
+					"remoteRoot": "/usr/lib/enigma2/python/Screens"
+				},
+				{
+					"localRoot": "${workspaceRoot}\\lib\\python\\Tools",
+					"remoteRoot": "/usr/lib/enigma2/python/Tools"
+				},
+				{
+					"localRoot": "${workspaceRoot}",
+					"remoteRoot": "/usr/lib/enigma2/python"
 				}
 			],
 			"port": 9998,
