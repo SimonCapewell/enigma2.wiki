@@ -45,8 +45,8 @@ OpenVix is currently built against the oe-alliance **4.4** branch
 ```
 mkdir ~/openvix
 cd ~/openvix
-git clone https://github.com/oe-alliance/build-enviroment.git -b 4.4 build-environment
-cd build-environment
+git clone https://github.com/oe-alliance/build-enviroment.git -b 4.4 build-environment-4.4
+cd build-environment-4.4
 make update
 ```
 This takes around 5-10 minutes
