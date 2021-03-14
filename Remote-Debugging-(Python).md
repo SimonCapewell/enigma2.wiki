@@ -9,15 +9,22 @@ pip install debugpy
 
 To launch Enigma2 with the debugger, put this in _mytest.py_
 ```
-import debugpy; sys.argv = []; debugpy.listen(("192.168.1.85", 9998))
+import debugpy
+import sys
+sys.argv = []
+debugpy.listen(("192.168.1.85", 9998))
 ```
-Note that the IP address has to be must be specified, not a hostname. sys.argv prevents a crash.
+If you the process to wait until the debugger client has attached, add
+```
+debugpy.wait_for_client()
+```
+
+Note that the IP address has to be specified, not a hostname. `sys.argv` is a workaround to prevent a crash.
 
 Attaching to an existing Enigma2 process isn't supported yet. Once it's supported, the command should be 
 ```
 python -m debugpy --connect 192.168.1.85:9998 --pid `pidof enigma2`
 ```
-If you want to debug startup, call `debugpy.wait_for_client()` to wait for the debugger client to attach.
 
 Run `enigma2`
 
