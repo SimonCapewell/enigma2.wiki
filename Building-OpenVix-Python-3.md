@@ -52,7 +52,7 @@ mkdir ~/openvix
 cd ~/openvix
 git clone https://github.com/oe-alliance/build-enviroment.git -b nextp3 build-environment-nextp3
 cd build-environment-nextp3
-git clone https://github.com/oe-alliance/build-enviroment.git -b nextp3 build-environment-nextp3
+make update
 ```
 This takes around 5-10 minutes
 
