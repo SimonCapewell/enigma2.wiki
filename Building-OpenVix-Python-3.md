@@ -46,12 +46,12 @@ Then select python3 when asked
 
 ## Set up the build environment.
 
-The Python 3 version of OpenVix is currently built using the oe-alliance **nextp3** branch
+The Python 3 version of OpenVix is currently built using the oe-alliance **5.0** branch
 ```
 mkdir ~/openvix
 cd ~/openvix
-git clone https://github.com/oe-alliance/build-enviroment.git -b nextp3 build-environment-nextp3
-cd build-environment-nextp3
+git clone https://github.com/oe-alliance/build-enviroment.git -b 5.0build-environment-5.0
+cd build-environment-5.0
 make update
 ```
 This takes around 5-10 minutes
