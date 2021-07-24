@@ -40,16 +40,12 @@ Run `enigma2`
 			"request": "attach",
 			"pathMappings": [
 				{
-					"localRoot": "${workspaceRoot}\\lib\\python\\Components",
-					"remoteRoot": "/usr/lib/enigma2/python/Components"
+					"localRoot": "C:\\Source\\sc-enigma2-plugins\\autotimer\\src",
+					"remoteRoot": "/usr/lib/enigma2/python/Plugins/Extensions/AutoTimer"
 				},
 				{
-					"localRoot": "${workspaceRoot}\\lib\\python\\Screens",
-					"remoteRoot": "/usr/lib/enigma2/python/Screens"
-				},
-				{
-					"localRoot": "${workspaceRoot}\\lib\\python\\Tools",
-					"remoteRoot": "/usr/lib/enigma2/python/Tools"
+					"localRoot": "C:\\Source\\sc-enigma2-plugins\\epgsearch\\src",
+					"remoteRoot": "/usr/lib/enigma2/python/Plugins/Extensions/EPGSearch"
 				},
 				{
 					"localRoot": "${workspaceRoot}",
