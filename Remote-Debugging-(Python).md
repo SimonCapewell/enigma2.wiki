@@ -52,6 +52,12 @@ Run `enigma2`
 					"remoteRoot": "/usr/lib/enigma2/python"
 				}
 			],
+			"rules":[
+				{
+					"path": "/usr/lib/python3.8",
+					"include":false
+				}
+			],
 			"port": 9998,
 			"host": "192.168.1.85",
 			"justMyCode": false, // Need this because our code is under /usr/lib
