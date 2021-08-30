@@ -3,8 +3,9 @@ The [debugpy](https://github.com/microsoft/debugpy) package enables remote debug
 ### On your Enigma2 box
 Install _gdb_, _python-pip_ and the _debugpy_ Python package
 ```
-opkg install gdb python-pip
-pip install debugpy
+opkg install gdb
+python -m ensurepip
+pip3 install debugpy
 ```
 
 To launch Enigma2 with the debugger, put this in _mytest.py_
