@@ -4,6 +4,7 @@ The [debugpy](https://github.com/microsoft/debugpy) package enables remote debug
 Install _gdb_, _python-pip_ and the _debugpy_ Python package
 ```
 opkg install gdb
+opkg install python3-compile python3-xmlrpc python3-plistlib python3-ensurepip
 python -m ensurepip
 pip3 install debugpy
 ```
